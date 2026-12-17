@@ -117,8 +117,8 @@ class V1KnowledgeQuizGenerator:
 
         relevant_chunks = _select_relevant_chunks(course_chunks, target_topics, max_chunks=6)
         reference_materials = "\n\n".join(
-            f"[参考片段 {i + 1} | 《{ch['title']}》]\n{ch['snippet'][:300]}"
-            for i, ch in enumerate(relevant_chunks)
+            f"[课程资料：《{ch['title']}》]\n{ch['snippet'][:300]}"
+            for ch in relevant_chunks
         )
         if not reference_materials and reference_context:
             reference_materials = f"[视频讲稿与章节摘要 | 《{video_title or '指定视频'}》]\n{reference_context[:1800]}"
@@ -143,7 +143,7 @@ class V1KnowledgeQuizGenerator:
                 "- stem: 题干字符串\n"
                 "- options: 选项对象数组，格式严格为 [{\"key\":\"A\",\"text\":\"...\"}, {\"key\":\"B\",\"text\":\"...\"}]（判断题固定为 A 正确、B 错误）\n"
                 "- answer: 正确选项 key 字符串数组，如单选题 [\"A\"]、多选题 [\"A\",\"C\"]、判断题 [\"B\"]，注意均匀分布正确选项位置\n"
-                "- explanation: 结合课程资料的详尽解析字符串\n"
+                "- explanation: 结合课程资料的详尽解析字符串（严禁出现“参考片段 1”“片段 2”“[1]”等内部编号；如需提及出处，请直接写出讲义或视频名称，或直接阐述知识点逻辑）\n"
                 "- difficulty: \"easy\" | \"medium\" | \"hard\"\n"
                 "- knowledge_point: 考查知识点字符串\n"
                 "- chapter_id: 关联章节 ID 字符串或 null"
