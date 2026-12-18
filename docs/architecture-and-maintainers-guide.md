@@ -38,7 +38,7 @@
 
 | 修改诉求 | 所属服务 | 修改位置 | 跨服务影响 |
 | :--- | :--- | :--- | :--- |
-| 切换云端大模型 / Embedding / OCR | AI 服务 / 运维后台 | 修改 `.env` 中 `OPENAI_BASE_URL` / `OPENAI_API_KEY` / `OPENAI_*_MODEL`，或直接在管理端「AI 与安全设置」热更新（逻辑在 `ai-tutor-service/app/providers/`） | **无影响** |
+| 切换云端大模型 / Embedding / OCR | AI 服务 / 运维后台 | 修改 `.env` 中 `OPENAI_BASE_URL` / `DASHSCOPE_API_KEY` / `OPENAI_*_MODEL`，或直接在管理端「AI 与安全设置」热更新（逻辑在 `ai-tutor-service/app/providers/`） | **无影响** |
 | 切换嵌入式 Qdrant 为独立集群 | AI 服务 | 配置 `QDRANT_URL` 与 `QDRANT_API_KEY`（逻辑在 `ai-tutor-service/app/services/vector_store.py`） | **无影响** |
 | 挂载 V2 算法模块 | AI 服务 | 在 `ai-tutor-service/app/strategies/` 新建 `v2_*` 实现 `interfaces.py`，并在 `registry.py` 绑定 `feature_flags` | **无影响** |
 | 切换业务库 SQLite <-> PostgreSQL | 业务后端 | 修改 `platform-backend/.env` 中 `DATABASE_URL=postgresql+psycopg://...`；新增字段同步在 `app/core/migrations.py` 补充增量迁移 | **无影响** |

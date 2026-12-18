@@ -62,7 +62,7 @@ class LlmProviderClient:
     def _resolve_litellm_params(self, *, timeout_seconds: float | None = None) -> tuple[str, dict[str, Any]] | None:
         effective_timeout = float(timeout_seconds if timeout_seconds is not None else settings.llm_timeout_seconds)
         provider = settings.ai_provider.lower().strip()
-        api_key = (settings.openai_api_key or "").strip() or (settings.dashscope_api_key or "").strip()
+        api_key = (settings.dashscope_api_key or "").strip() or (settings.openai_api_key or "").strip()
         if provider == "openai" and api_key:
             model = settings.openai_model.strip() or "qwen-plus"
             if model.startswith("openai/"):
@@ -245,7 +245,7 @@ class LlmProviderClient:
             ) from exc
 
     def ensure_ocr_configured(self) -> tuple[str, str]:
-        api_key = (settings.openai_api_key or "").strip() or (settings.dashscope_api_key or "").strip()
+        api_key = (settings.dashscope_api_key or "").strip() or (settings.openai_api_key or "").strip()
         ocr_model = (settings.openai_ocr_model or "qwen-vl-ocr").strip()
         if not api_key or not ocr_model:
             raise AppError(

@@ -41,7 +41,6 @@ python3 scripts/init-prod-env.py \
 ```ini
 AI_PROVIDER=openai
 OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxx
 OPENAI_MODEL=qwen-plus
 OPENAI_EMBEDDING_MODEL=text-embedding-v4
 OPENAI_ASR_MODEL=paraformer-v2

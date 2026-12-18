@@ -448,6 +448,7 @@ class TelemetryAndConfigStore:
         return scored[:top_k]
 
     def _build_masked_model_gateway(self) -> dict[str, Any]:
+        effective_dashscope_key = (settings.dashscope_api_key or "").strip() or (settings.openai_api_key or "").strip()
         return {
             "openai_base_url": settings.openai_base_url,
             "openai_model": settings.openai_model,
@@ -457,8 +458,8 @@ class TelemetryAndConfigStore:
             "has_openai_api_key": bool((settings.openai_api_key or "").strip()),
             "openai_api_key_masked": _mask_secret(settings.openai_api_key),
             "dashscope_api_base": settings.dashscope_api_base,
-            "has_dashscope_api_key": bool((settings.dashscope_api_key or "").strip()),
-            "dashscope_api_key_masked": _mask_secret(settings.dashscope_api_key),
+            "has_dashscope_api_key": bool(effective_dashscope_key),
+            "dashscope_api_key_masked": _mask_secret(effective_dashscope_key),
             "asr_provider": settings.asr_provider,
         }
 

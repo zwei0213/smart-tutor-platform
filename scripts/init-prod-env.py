@@ -142,7 +142,6 @@ WEBHOOK_SIGNING_SECRET={webhook_secret}
 
 AI_PROVIDER=openai
 OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-OPENAI_API_KEY=
 OPENAI_MODEL=qwen-plus
 OPENAI_EMBEDDING_MODEL=text-embedding-v4
 OPENAI_ASR_MODEL=paraformer-v2
@@ -172,7 +171,6 @@ WEBHOOK_SIGNING_SECRET={webhook_secret}
 
 AI_PROVIDER=openai
 OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-OPENAI_API_KEY=
 OPENAI_MODEL=qwen-plus
 OPENAI_EMBEDDING_MODEL=text-embedding-v4
 OPENAI_ASR_MODEL=paraformer-v2
@@ -206,7 +204,6 @@ MAX_DOCUMENT_UPLOAD_MB=100
 # 可选：在业务后端集中配置阿里云百炼大模型与 API 密钥（非空项启动时自动同步下发至 AI 服务）
 AI_PROVIDER=
 OPENAI_BASE_URL=
-OPENAI_API_KEY=
 OPENAI_MODEL=
 OPENAI_EMBEDDING_MODEL=
 OPENAI_ASR_MODEL=

@@ -20,9 +20,9 @@ const localConfig = ref({
   student_rate_limit: 30,
   teacher_rate_limit: 60,
   openai_base_url: DASHSCOPE_DEFAULT_BASE_URL,
-  openai_api_key_input: '',
-  openai_api_key_masked: '',
-  has_openai_api_key: false,
+  dashscope_api_key_input: '',
+  dashscope_api_key_masked: '',
+  has_dashscope_api_key: false,
   openai_model: DASHSCOPE_DEFAULT_MODEL,
   openai_embedding_model: DASHSCOPE_DEFAULT_EMBEDDING,
   openai_asr_model: DASHSCOPE_DEFAULT_ASR_MODEL,
@@ -56,9 +56,9 @@ watch(
       student_rate_limit: Number(stuLimit || 30),
       teacher_rate_limit: Number(teaLimit || 60),
       openai_base_url: gw.openai_base_url ?? cfg?.openai_base_url ?? DASHSCOPE_DEFAULT_BASE_URL,
-      openai_api_key_input: '',
-      openai_api_key_masked: gw.openai_api_key_masked || '',
-      has_openai_api_key: Boolean(gw.has_openai_api_key),
+      dashscope_api_key_input: '',
+      dashscope_api_key_masked: gw.dashscope_api_key_masked || gw.openai_api_key_masked || '',
+      has_dashscope_api_key: Boolean(gw.has_dashscope_api_key ?? gw.has_openai_api_key),
       openai_model: gw.openai_model ?? cfg?.openai_model ?? DASHSCOPE_DEFAULT_MODEL,
       openai_embedding_model: gw.openai_embedding_model ?? cfg?.openai_embedding_model ?? DASHSCOPE_DEFAULT_EMBEDDING,
       openai_asr_model: gw.openai_asr_model ?? cfg?.openai_asr_model ?? DASHSCOPE_DEFAULT_ASR_MODEL,
@@ -96,8 +96,8 @@ async function saveRuntimeConfig() {
       openai_asr_model: String(localConfig.value.openai_asr_model || '').trim(),
       openai_ocr_model: String(localConfig.value.openai_ocr_model || '').trim(),
     }
-    if ((localConfig.value.openai_api_key_input || '').trim()) {
-      modelGateway.openai_api_key = localConfig.value.openai_api_key_input.trim()
+    if ((localConfig.value.dashscope_api_key_input || '').trim()) {
+      modelGateway.dashscope_api_key = localConfig.value.dashscope_api_key_input.trim()
     }
 
     await adminApi.patchAiRuntimeConfig({
@@ -114,7 +114,7 @@ async function saveRuntimeConfig() {
         blocked_keywords: kws,
       },
     })
-    localConfig.value.openai_api_key_input = ''
+    localConfig.value.dashscope_api_key_input = ''
     emit('notify', '阿里云百炼网关配置、密钥与安全限额已在线保存并即时生效。')
     emit('refresh')
   } catch (err) {
@@ -154,19 +154,19 @@ async function saveRuntimeConfig() {
           </div>
           <div class="field">
             <label class="label-text" for="ali-api-key">
-              阿里云百炼 API Key
-              <span v-if="localConfig.has_openai_api_key" class="badge badge-success" style="margin-left: 6px;">
-                已配置（{{ localConfig.openai_api_key_masked }}）
+              阿里云百炼 API Key (DASHSCOPE_API_KEY)
+              <span v-if="localConfig.has_dashscope_api_key" class="badge badge-success" style="margin-left: 6px;">
+                已配置（{{ localConfig.dashscope_api_key_masked }}）
               </span>
               <span v-else class="badge badge-warning" style="margin-left: 6px;">尚未配置密钥</span>
             </label>
             <input
               id="ali-api-key"
-              v-model="localConfig.openai_api_key_input"
+              v-model="localConfig.dashscope_api_key_input"
               type="password"
               autocomplete="new-password"
               class="input"
-              :placeholder="localConfig.has_openai_api_key ? '留空保持原密钥不变，输入新密钥将覆盖更新...' : '请输入阿里云百炼 API Key (sk-...)...'"
+              :placeholder="localConfig.has_dashscope_api_key ? '留空保持原密钥不变，输入新密钥将覆盖更新...' : '请输入阿里云百炼 API Key (sk-...)...'"
             />
           </div>
         </div>

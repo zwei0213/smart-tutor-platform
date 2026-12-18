@@ -105,5 +105,5 @@
    - `platform-backend` 的 `POST /internal/v1/webhooks/ai-jobs` 基于 `WebhookReceipt` 主键表去重，确保重复回调绝对幂等。
 2. **超时控制与显式错误边界**：
    - 跨服务默认超时为 `AI_HTTP_TIMEOUT_SECONDS=300.0`（同步章节重生成、RAG 问答/流式、AI 出题最低 `310s`；AI 服务侧 `LLM_TIMEOUT_SECONDS=300.0`、`DASHSCOPE_ASR_TIMEOUT_SECONDS=300.0`、`OCR=120s`）；管理后台运维探针接口使用 `min(default, 6s)` 快速超时。
-   - **真实推理契约（无静默本地假回复）**：当 `OPENAI_API_KEY` / `DASHSCOPE_API_KEY` 未配置时，AI 问答/出题/向量嵌入/ASR 显式返回 `400 AI_API_NOT_CONFIGURED`；上游模型异常返回 `502 AI_PROVIDER_CALL_FAILED`。仅推荐、提问聚类、OCR、作业状态查询与管理端运维面板在 AI 服务不可达时由 `AiServiceClient` 返回降级空集合或降级状态，保障学生看课、记笔记与已有题库考试不受影响。
+   - **真实推理契约（无静默本地假回复）**：当 `DASHSCOPE_API_KEY` 未配置时，AI 问答/出题/向量嵌入/ASR 显式返回 `400 AI_API_NOT_CONFIGURED`；上游模型异常返回 `502 AI_PROVIDER_CALL_FAILED`。仅推荐、提问聚类、OCR、作业状态查询与管理端运维面板在 AI 服务不可达时由 `AiServiceClient` 返回降级空集合或降级状态，保障学生看课、记笔记与已有题库考试不受影响。
 3. **全链路追踪**：`platform-backend` 与 `ai-tutor-service` 均在 HTTP 中间件读取或生成 `X-Request-ID`（`req_<12hex>`），前端注入 `web_*`，跨服务与 Webhook 回调全程透传。

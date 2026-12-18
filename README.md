@@ -53,7 +53,7 @@
 # 1. 生成 256-bit 随机生产密钥与初始超级管理员强密码（首次运行将在终端打印初始密码）
 python3 scripts/init-prod-env.py --domain https://learn.your-company.com
 
-# 2. 编辑 .env 填入有效的 OPENAI_API_KEY / DASHSCOPE_API_KEY 后，一键构建并启动集群
+# 2. 编辑 .env 填入有效的 DASHSCOPE_API_KEY 后，一键构建并启动集群
 docker compose up --build -d
 ```
 
